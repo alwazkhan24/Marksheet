@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marksheet</title> 
+</head>
+<body>
+  <script>
+    window.onload = function() {
+      let name = prompt("Enter student's name:");
+
+      // Convert inputs to numbers
+      let sub1 = Number(prompt("Math (out of 100):")) || 70;
+      let sub2 = Number(prompt("Science (out of 100):")) || 78;
+      let sub3 = Number(prompt("English (out of 100):")) || 82;
+
+      // Calculate total and percentage
+      let total = sub1 + sub2 + sub3;
+      let percentage = (total / 300) * 100;
+
+      // Determine grade
+      let grade;
+      if (percentage >= 90) grade = "A+";
+      else if (percentage >= 75) grade = "A";
+      else if (percentage >= 60) grade = "B";
+      else if (percentage >= 40) grade = "C";
+      else grade = "Fail";
+
+      // Display result
+      alert(
+        "Marksheet for " + name + "\n\n" +
+        "Math: " + sub1 + "\n" +
+        "Science: " + sub2 + "\n" +
+        "English: " + sub3 + "\n\n" +
+        "Total: " + total + " / 300\n" +
+        "Percentage: " + percentage.toFixed(2) + "%\n" +
+        "Grade: " + grade
+      );
+    };
+  </script>
+</body>
+</html>
